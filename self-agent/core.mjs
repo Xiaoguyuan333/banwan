@@ -4,10 +4,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
 
-export const ROOT = 'D:\\banwan';
-export const MIND = 'C:\\DSH-PLUGINS\\qq-bridge\\state\\mind.md';
-const BRIDGE_CFG = 'C:\\DSH-PLUGINS\\qq-bridge\\config.json';
-const BRIDGE_STATE = 'C:\\DSH-PLUGINS\\qq-bridge\\state\\social-v2.json';
+export const ROOT = process.env.BANWAN_ROOT || 'D:\\banwan';
+const BRIDGE_DIR = process.env.BANWAN_BRIDGE_DIR || 'C:\\DSH-PLUGINS\\qq-bridge';
+export const MIND = process.env.BANWAN_MIND || path.join(BRIDGE_DIR, 'state', 'mind.md');
+const BRIDGE_CFG = path.join(BRIDGE_DIR, 'config.json');
+const BRIDGE_STATE = path.join(BRIDGE_DIR, 'state', 'social-v2.json');
 const KEY = fs.readFileSync(path.join(ROOT, 'state', 'keys', 'deepseek-api-key.txt'), 'utf8').trim();
 const MODEL = process.env.SELF_MODEL || 'deepseek-flash';
 
@@ -32,7 +33,7 @@ function consoleToken() {
     const t = String(c.consoleToken ?? '').trim();
     if (/^[A-Za-z0-9_-]{16,128}$/.test(t)) return t;
   } catch {}
-  try { return fs.readFileSync('C:\\DSH-PLUGINS\\qq-bridge\\state\\console-token', 'utf8').trim(); } catch { return ''; }
+  try { return fs.readFileSync(path.join(BRIDGE_DIR, 'state', 'console-token'), 'utf8').trim(); } catch { return ''; }
 }
 
 async function bridgePost(pathName, bodyObj, key) {
@@ -72,7 +73,7 @@ export function readSafe(p, max = 4000) {
 
 function allowedPath(p) {
   const full = path.resolve(p);
-  return full.startsWith('D:\\banwan\\') || full.startsWith('C:\\DSH-PLUGINS\\qq-bridge\\state\\');
+  return full.startsWith(ROOT + path.sep) || full.startsWith(path.join(BRIDGE_DIR, 'state') + path.sep);
 }
 
 export function buildSystem() {
