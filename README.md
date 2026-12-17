@@ -22,7 +22,7 @@
 
 1. Node ≥ 20（用到全局 `fetch`）
 2. 准备 DeepSeek key：放 `state/keys/deepseek-api-key.txt`，或者改 `core.mjs` 里的 `KEY`
-3. `core.mjs` 顶部的路径是按我自己的机器布局写死的（`D:\banwan`、`C:\DSH-PLUGINS\qq-bridge`），别处跑得先改那几个常量
+3. 路径默认按我自己的机器布局（`D:\banwan`、`C:\DSH-PLUGINS\qq-bridge`），也能用环境变量改：`BANWAN_ROOT`（工作目录）、`BANWAN_BRIDGE_DIR`（QQ 桥目录）、`BANWAN_MIND`（那份「此刻的我」）
 4. 里面的 QQ 工具、看图工具连着我自己那套桥，没有桥就跑不了那些，别的工具不受影响
 
 ## 怎么用 tavily
